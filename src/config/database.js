@@ -1,22 +1,20 @@
 import mongoose from "mongoose";
 
-const REQUIRED_DATABASE_NAME = "portfolio";
-
-function hasRequiredDatabaseName(connectionString) {
-    return new RegExp(`/${REQUIRED_DATABASE_NAME}(?:\\?|$)`).test(
-        connectionString,
-    );
+function hasRequiredDatabaseName(connectionString, databaseName) {
+    return new RegExp(`/${databaseName}(?:\\?|$)`).test(connectionString);
 }
 
-export async function connectToDatabase(connectionString) {
+export async function connectToDatabase(connectionString, databaseName) {
     if (!connectionString) {
         throw new Error("MONGODB_URI is required");
     }
 
-    if (!hasRequiredDatabaseName(connectionString)) {
-        throw new Error(
-            `MONGODB_URI must use the ${REQUIRED_DATABASE_NAME} database`,
-        );
+    if (!databaseName) {
+        throw new Error("Database name is required");
+    }
+
+    if (!hasRequiredDatabaseName(connectionString, databaseName)) {
+        throw new Error(`MONGODB_URI must use the ${databaseName} database`);
     }
 
     await mongoose.connect(connectionString, {
