@@ -3,7 +3,6 @@ import { beforeEach, describe, it } from "node:test";
 
 import { getPort, loadEnvironment } from "../../src/config/environment.js";
 import { createTestEnvironment } from "../helpers/environment.js";
-import { token } from "morgan";
 
 describe("environment configuration", () => {
     const testSecret = "1x0000000000000000000000000000000AA";
